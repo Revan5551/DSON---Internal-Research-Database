@@ -74,21 +74,18 @@ input:focus{outline:1px solid #527b9c}
 #recordingStars{position:absolute;inset:0}
 #recordingStars span{position:absolute;width:2px;height:2px;background:#dce8f2;border-radius:50%}
 
-/* Unindexed image recovery */
-.preview-screen{cursor:crosshair;touch-action:manipulation;transition:filter .15s,box-shadow .15s}
-.preview-screen:focus{outline:1px dashed #d77caa;outline-offset:3px}
-.preview-screen.pulse-a{box-shadow:inset 0 0 22px rgba(215,124,170,.75),0 0 7px rgba(215,124,170,.45)}
-.preview-screen.pulse-b{box-shadow:inset 0 0 22px rgba(230,210,138,.75),0 0 7px rgba(230,210,138,.45)}
-.preview-screen.pulse-error{animation:pulseError .24s linear 2}
-@keyframes pulseError{50%{filter:brightness(1.8);transform:translateX(2px)}}
-#pulseHint{font:10px/1.6 "Courier New",monospace;color:#76546a;margin:5px 0 0;min-height:16px}
-.preview-pixel{cursor:crosshair}
-#fingerRecovery{display:none;align-items:center;gap:14px;max-width:430px;margin:9px 0;padding:12px;border:1px dashed #9a7187;background:#e9e5e9;color:#34404b}
-#fingerRecovery.recovered{display:flex;animation:recoveryFlash .55s ease-out}
-#fingerRecovery svg{width:64px;height:76px;flex-shrink:0;filter:drop-shadow(0 0 5px rgba(145,72,112,.35))}
-#fingerRecovery .recovery-label{font:10px/1.7 "Courier New",monospace;color:#76546a}
-#fingerRecovery .recovery-text{font:11px/1.6 "Courier New",monospace}
-@keyframes recoveryFlash{0%{background:#d77caa}100%{background:#e9e5e9}}
+/* DEVICE_04 terminal */
+#deviceTerminal{margin-top:14px;border:1px solid #536a7e;background:#101a24;color:#c5d2dd;padding:12px;font:11px/1.6 "Courier New",monospace}
+#deviceTerminal .terminal-head{color:#e0c6d5;border-bottom:1px solid #536a7e;padding-bottom:7px;margin-bottom:9px}
+#deviceTerminal input{width:125px;background:#050b12;color:#dce8f2;border:1px solid #71869a;padding:7px;font:12px "Courier New",monospace}
+#deviceTerminal button{background:#263e55;color:#e8ebee;border:1px solid #71869a;padding:7px 10px;font:11px "Courier New",monospace;cursor:pointer}
+#deviceTerminal button:hover{background:#38536c}
+#terminalFeedback{min-height:20px;color:#d7a8c0;margin-top:8px}
+#fingerReveal{display:none;align-items:center;gap:14px;margin-top:12px;padding:12px;background:#e8ebee;color:#263e55;border:1px dashed #9a7187}
+#fingerReveal.revealed{display:flex;animation:terminalFlash .7s ease-out}
+#fingerReveal svg{width:70px;height:82px;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(145,72,112,.4))}
+#fingerReveal .mono{font-size:10px;line-height:1.7}
+@keyframes terminalFlash{0%{background:#d77caa;filter:brightness(1.5)}100%{background:#e8ebee;filter:brightness(1)}}
 .person{display:flex;gap:12px;padding:9px;border-bottom:1px solid #c8d0d6}
 .person:last-child{border-bottom:0}
 .person-id{width:62px;flex-shrink:0;color:#64788a;font:10px "Courier New",monospace}
@@ -152,16 +149,8 @@ hr{border:0;border-top:1px solid #c2cbd2;margin:12px 0}
 <tr><td>OBS-046</td><td>Trajectory analysis</td><td>04/16/2001</td><td class="status restricted">RESTRICTED</td></tr></table>
 <h3>Archived Preview — IMG-04A</h3>
 <div class="preview-box">
- <div class="preview-screen" tabindex="0" role="button" aria-label="Synchronize with the three-pulse signal" onclick="inspectThumbnail()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectThumbnail();}"><span class="preview-pixel"></span></div>
+ <div class="preview-screen" aria-hidden="true"><span class="preview-pixel"></span></div>
  <div class="preview-copy" id="previewCopy">SOURCE: FIELD 04 / THUMBNAIL<br>PREVIEW STATUS: INCOMPLETE<br>CHECKSUM: PARTIAL MATCH</div>
-</div>
-<p id="pulseHint" aria-live="polite">SIGNAL INPUT: STANDBY</p>
-<div id="fingerRecovery" aria-live="polite">
- <svg viewBox="0 0 64 76" role="img" aria-label="A hand with its middle finger raised">
-  <path d="M17 70 C12 69 9 65 9 59 L8 43 C8 39 11 36 14 37 C17 37 19 39 19 43 L19 49 L19 8 C19 3 22 1 25 1 C29 1 31 4 31 8 L31 43 L32 17 C32 12 35 10 38 11 C42 11 44 14 44 18 L43 44 L45 27 C46 23 49 22 52 23 C56 24 57 27 56 31 L53 55 C52 65 45 71 35 72 Z" fill="#435365" stroke="#263e55" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M19 50 L19 57 M31 45 L31 56 M43 45 L42 55" stroke="#9eabb8" stroke-width="1.2" opacity=".8"/>
- </svg>
- <div><div class="recovery-label">UNINDEXED IMAGE / DEVICE_04</div><div class="recovery-text"><b>IMAGE RECOVERED.</b><br>SUBJECT: ONE (1) FINGER<br>GESTURE: NOT APPROVED FOR CATALOGUING.<br><span style="color:#9a3939">WHY IS IT POINTING AT THE OBSERVER?</span></div></div>
 </div>
 <p class="small">Automated thumbnail inspection flagged two isolated colour values. No corresponding entries exist in the image metadata.</p>
 <h3>Latest Notice</h3>
@@ -298,6 +287,19 @@ The last three missing-object positions show a consistent progression across Fie
  <span class="mono">NEW RECORD DETECTED.<br><br>RECORD NAME: FRIEND<br>RECORD TYPE: UNKNOWN<br>DATE CREATED: 22/04/2001<br>STATUS: ALREADY PRESENT</span>
 </div>
 </div>
+<div id="deviceTerminal" class="hidden">
+ <div class="terminal-head">DEVICE_04 // MAINTENANCE INTERFACE<br>LOCAL SESSION ONLY — UNREGISTERED HARDWARE</div>
+ <div>DEVICE STATUS: ACTIVE<br>IMAGE REFERENCE: NULL<br>LAST SIGNAL: 00:00:01.04<br><br>Enter the four-digit signal reference to continue.</div>
+ <div class="form-row"><input id="deviceCode" type="text" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Device access code"><button onclick="accessDevice()">AUTHENTICATE</button></div>
+ <div id="terminalFeedback" aria-live="polite">AWAITING INPUT...</div>
+ <div id="fingerReveal" aria-live="polite">
+  <svg viewBox="0 0 64 76" role="img" aria-label="A hand with its middle finger raised">
+   <path d="M17 70 C12 69 9 65 9 59 L8 43 C8 39 11 36 14 37 C17 37 19 39 19 43 L19 49 L19 8 C19 3 22 1 25 1 C29 1 31 4 31 8 L31 43 L32 17 C32 12 35 10 38 11 C42 11 44 14 44 18 L43 44 L45 27 C46 23 49 22 52 23 C56 24 57 27 56 31 L53 55 C52 65 45 71 35 72 Z" fill="#435365" stroke="#263e55" stroke-width="1.5" stroke-linejoin="round"/>
+   <path d="M19 50 L19 57 M31 45 L31 56 M43 45 L42 55" stroke="#9eabb8" stroke-width="1.2" opacity=".8"/>
+  </svg>
+  <div class="mono"><b>DEVICE_04 RESPONSE: AUTHENTICATED</b><br>IMAGE SUBJECT: ONE (1) FINGER<br>GESTURE: UNAMBIGUOUS<br>RECIPIENT: YOU<br><span style="color:#9a3939">SESSION WAS ALREADY OPEN.</span></div>
+ </div>
+</div>
 </div>
 </section>
 
@@ -342,48 +344,16 @@ let chartMode="historical";
 let unlocked=false;
 let recordingPlayed=false;
 
-let pulseTimes=[];
-function inspectThumbnail(){
- const now=Date.now();
- const screen=document.querySelector(".preview-screen");
- const hint=document.getElementById("pulseHint");
- const copy=document.getElementById("previewCopy");
- if(document.getElementById("fingerRecovery").classList.contains("recovered")) return;
- // OBS-046 reports a repeating signal with three uneven pulses.
- if(pulseTimes.length && now-pulseTimes[pulseTimes.length-1]>1450) pulseTimes=[];
- pulseTimes.push(now);
- screen.classList.remove("pulse-a","pulse-b","pulse-error");
- void screen.offsetWidth;
- screen.classList.add(pulseTimes.length===2?"pulse-b":"pulse-a");
- if(pulseTimes.length===1){
-  hint.textContent="SIGNAL 1/3 — LISTEN FOR THE INTERVAL.";
-  copy.innerHTML="SOURCE: FIELD 04 / THUMBNAIL<br>INPUT: SIGNAL DETECTED<br>BUFFER: LISTENING";
-  return;
- }
- if(pulseTimes.length===2){
-  const gap=pulseTimes[1]-pulseTimes[0];
-  if(gap<140 || gap>520){
-   pulseTimes=[]; screen.classList.add("pulse-error");
-   hint.textContent="SIGNAL LOST — PATTERN DOES NOT MATCH.";
-   copy.innerHTML="SOURCE: FIELD 04 / THUMBNAIL<br>INPUT: OUT OF PHASE<br>BUFFER: RESET";
-   return;
-  }
-  hint.textContent="SIGNAL 2/3 — SECOND INTERVAL REQUIRED.";
-  return;
- }
- if(pulseTimes.length===3){
-  const gap=pulseTimes[2]-pulseTimes[1];
-  if(gap<520 || gap>1150){
-   pulseTimes=[]; screen.classList.add("pulse-error");
-   hint.textContent="SIGNAL LOST — PATTERN DOES NOT MATCH.";
-   copy.innerHTML="SOURCE: FIELD 04 / THUMBNAIL<br>INPUT: OUT OF PHASE<br>BUFFER: RESET";
-   return;
-  }
-  hint.textContent="SIGNAL SYNCHRONIZED.";
-  copy.innerHTML="SOURCE: FIELD 04 / THUMBNAIL<br>PREVIEW STATUS: RECOVERED<br>CHECKSUM: DOES NOT MATCH";
-  screen.classList.add("pulse-b"); screen.style.cursor="default";
-  screen.onclick=null; screen.onkeydown=null;
-  document.getElementById("fingerRecovery").classList.add("recovered");
+function accessDevice(){
+ const code=document.getElementById("deviceCode").value.trim();
+ const feedback=document.getElementById("terminalFeedback");
+ if(code==="0104"){
+  feedback.textContent="ACCESS ACCEPTED. DEVICE_04 HAS BEEN WAITING.";
+  document.getElementById("fingerReveal").classList.add("revealed");
+  document.getElementById("deviceCode").disabled=true;
+  document.querySelector("#deviceTerminal button").disabled=true;
+ }else{
+  feedback.textContent="ACCESS DENIED. SIGNAL REFERENCE NOT RECOGNIZED.";
  }
 }
 function showPage(page){
@@ -561,6 +531,7 @@ function playRecording(){
   document.getElementById("recordingResult").classList.remove("hidden");
   document.getElementById("finalDocument").classList.remove("hidden");
   document.getElementById("finalNotification").classList.remove("hidden");
+  document.getElementById("deviceTerminal").classList.remove("hidden");
  },6900);
 }
 prepareFriendLaugh();
