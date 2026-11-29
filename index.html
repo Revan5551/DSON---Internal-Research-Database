@@ -83,8 +83,21 @@ input:focus{outline:1px solid #527b9c}
 #terminalFeedback{min-height:20px;color:#d7a8c0;margin-top:8px}
 #fingerReveal{display:none;align-items:center;gap:14px;margin-top:12px;padding:12px;background:#e8ebee;color:#263e55;border:1px dashed #9a7187}
 #fingerReveal.revealed{display:flex;animation:terminalFlash .7s ease-out}
-#fingerReveal svg{width:70px;height:82px;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(145,72,112,.4))}
+#fingerReveal svg{width:34px;height:100px;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(145,72,112,.4))}
 #fingerReveal .mono{font-size:10px;line-height:1.7}
+#redactedPersonnel .portrait{width:82px;height:100px;background:#050505;border:1px solid #59616b;display:flex;align-items:center;justify-content:center;color:#151515;font:9px "Courier New",monospace;flex-shrink:0}
+#redactedPersonnel .person{align-items:center}
+#residualPuzzle{margin-top:14px;border:1px solid #536a7e;background:#101a24;color:#c5d2dd;padding:12px}
+#residualPuzzle .head{color:#e0c6d5;border-bottom:1px solid #536a7e;padding-bottom:7px;margin-bottom:9px;font:11px/1.6 "Courier New",monospace}
+#residualChart{display:block;width:100%;max-width:680px;margin:10px auto;background:#080e15;border:1px solid #34495e}
+.residual-grid{stroke:#243443;stroke-width:1}.residual-star{cursor:pointer}.residual-star circle{fill:#c8d7e5;stroke:#e8eff5;stroke-width:1.5}.residual-star:hover circle,.residual-star:focus circle{fill:#f1d8a4;filter:drop-shadow(0 0 5px #f1d8a4)}.residual-star.selected circle{fill:#d77caa;filter:drop-shadow(0 0 6px #d77caa)}.residual-star text{fill:#aebfd0;font:11px "Courier New",monospace;pointer-events:none}
+#residualTrace{fill:none;stroke:#d77caa;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#residualFeedback{min-height:22px;color:#d7a8c0;font:10px/1.6 "Courier New",monospace;margin-top:8px}
+#secondFingerReward{display:none;margin-top:12px;padding:12px;background:#e8ebee;color:#263e55;border:1px dashed #9a7187;align-items:center;gap:14px}
+#secondFingerReward.revealed{display:flex;animation:terminalFlash .7s ease-out}#secondFingerReward svg{width:34px;height:100px;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(145,72,112,.4))}.relic-tag{margin-top:8px;color:#8e405e;font-weight:bold;letter-spacing:.5px}#secondFingerReward .mono{font:10px/1.7 "Courier New",monospace}
+#intrusionNotice{display:none;position:fixed;z-index:99;right:14px;bottom:14px;width:min(310px,calc(100vw - 28px));padding:11px 13px;background:#090e15;color:#d6dce4;border:1px solid #8e405e;box-shadow:0 4px 24px rgba(0,0,0,.4);font:10px/1.6 "Courier New",monospace}
+#intrusionNotice.visible{display:block;animation:terminalFlash .45s ease-out}#intrusionNotice .notice-title{color:#d7a4bd;letter-spacing:1px;border-bottom:1px solid #414652;margin-bottom:5px;padding-bottom:4px}
+
 @keyframes terminalFlash{0%{background:#d77caa;filter:brightness(1.5)}100%{background:#e8ebee;filter:brightness(1)}}
 .person{display:flex;gap:12px;padding:9px;border-bottom:1px solid #c8d0d6}
 .person:last-child{border-bottom:0}
@@ -113,6 +126,7 @@ hr{border:0;border-top:1px solid #c2cbd2;margin:12px 0}
 <a href="#" data-page="observations" onclick="showPage('observations');return false;">Observations</a>
 <a href="#" data-page="personnel" onclick="showPage('personnel');return false;">Personnel</a>
 </nav>
+<div id="intrusionNotice" aria-live="polite"><div class="notice-title">UNREGISTERED SESSION // LIVE</div><span id="intrusionText">A SECOND SESSION HAS BEEN DETECTED.</span></div>
 <div class="content">
 <aside class="sidebar">
 <div class="panel"><div class="panel-title">DATABASE DIRECTORY</div><div class="panel-body" style="padding:0">
@@ -199,7 +213,12 @@ Personnel are advised that several records in the regional stellar catalogue hav
 <div class="notice"><b>CATALOGUE NOTE:</b> Object identifiers in this table are local DSON Field 04 identifiers. They are not entries in the external HD catalogue. HD 184927 is the initial anomaly that prompted the regional review.</div>
 </div></div>
 
-<h3>DOC-028 — Trajectory Calculation Exercise</h3>
+<div id="residualPuzzle" class="hidden">
+<div class="head">UNREGISTERED PLATE // COMPOSITE REVIEW<br>IMAGE SOURCE: UNKNOWN | INDEX: RESTORED FROM CACHE</div>
+<p>A secondary plate has been recovered from an unindexed directory. These marks correspond to the eight missing Field 04 objects, but the plot is absent from the archive.</p>
+<p class="small">The personnel entry contains the surviving instruction. Reconstruct the trace by selecting the object identifiers in descending order.</p>
+<svg id="residualChart" viewBox="0 0 800 600" role="group" aria-label="Unregistered star chart with eight selectable object markers"><g class="residual-grid"><path d="M50 50H750 M50 150H750 M50 250H750 M50 350H750 M50 450H750 M50 550H750 M50 50V550 M150 50V550 M250 50V550 M350 50V550 M450 50V550 M550 50V550 M650 50V550 M750 50V550"/></g><text x="55" y="32" fill="#aebfd0" font-size="12" font-family="Courier New">FIELD 04-C / RESIDUAL POSITIONS</text><polyline id="residualTrace" points=""/><g class="residual-star" data-id="F04-117" data-x="550" data-y="480" tabindex="0" role="button" aria-label="F04-117" onclick="selectResidual(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResidual(this);}"><circle cx="550" cy="480" r="8"/><text x="565" y="484">F04-117</text></g><g class="residual-star" data-id="F04-103" data-x="550" data-y="340" tabindex="0" role="button" aria-label="F04-103" onclick="selectResidual(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResidual(this);}"><circle cx="550" cy="340" r="8"/><text x="565" y="344">F04-103</text></g><g class="residual-star" data-id="F04-091" data-x="450" data-y="340" tabindex="0" role="button" aria-label="F04-091" onclick="selectResidual(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResidual(this);}"><circle cx="450" cy="340" r="8"/><text x="465" y="344">F04-091</text></g><g class="residual-star" data-id="F04-088" data-x="450" data-y="100" tabindex="0" role="button" aria-label="F04-088" onclick="selectResidual(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResidual(this);}"><circle cx="450" cy="100" r="8"/><text x="465" y="104">F04-088</text></g><g class="residual-star" data-id="F04-072" data-x="350" data-y="100" tabindex="0" role="button" aria-label="F04-072" onclick="selectResidual(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResidual(this);}"><circle cx="350" cy="100" r="8"/><text x="365" y="104">F04-072</text></g><g class="residual-star" data-id="F04-063" data-x="350" data-y="340" tabindex="0" role="button" aria-label="F04-063" onclick="selectResidual(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResidual(this);}"><circle cx="350" cy="340" r="8"/><text x="365" y="344">F04-063</text></g><g class="residual-star" data-id="F04-057" data-x="250" data-y="340" tabindex="0" role="button" aria-label="F04-057" onclick="selectResidual(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResidual(this);}"><circle cx="250" cy="340" r="8"/><text x="265" y="344">F04-057</text></g><g class="residual-star" data-id="F04-041" data-x="250" data-y="480" tabindex="0" role="button" aria-label="F04-041" onclick="selectResidual(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectResidual(this);}"><circle cx="250" cy="480" r="8"/><text x="265" y="484">F04-041</text></g></svg><div id="residualFeedback" aria-live="polite">AWAITING TRACE. CONSULT THE PERSONNEL ENTRY.</div>
+<div id="secondFingerReward" aria-live="polite"><svg viewBox="0 0 30 90" role="img" aria-label="A second severed finger"><path d="M14 3C19 2 23 6 23 12L24 30C25 34 23 36 24 42L25 62C25 68 23 72 24 78L21 85L17 80L14 87L10 80L6 84L6 70C7 64 5 60 6 54L6 38C7 33 5 30 6 24L7 12C7 6 10 3 14 3Z" fill="#8e405e" stroke="#263e55" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 9C12 5 17 5 19 9L18 17C15 19 13 19 11 17Z M6 30q9 3 18 0M7 34q8 2 16 0M6 52q9 3 18 0M7 56q8 2 16 0M12 39l2 6-2 5M18 61l-2 6 2 5M11 66l1 5M5 71q10 4 20 0M5 75q10 4 20 0" fill="none" stroke="#e3b9cc" stroke-width=".9" stroke-linecap="round" opacity=".85"/></svg><div class="mono"><b>FIELD 04-C: TRACE ACCEPTED</b><br>IMAGE SUBJECT: ONE (1) FINGER<br>RECOVERY STATUS: COMPLETE<br><br>YOU WERE NOT THE FIRST TO FIND THIS.<br><span style="color:#9a3939">YOU WERE ONLY THE FIRST TO PUT IT BACK.</span></div></div></div><h3>DOC-028 — Trajectory Calculation Exercise</h3>
 <div class="record">
 <div class="record-header">SUPPLEMENTARY ANALYSIS / INTERNAL USE</div>
 The sequence of missing objects may indicate a directional progression. To reduce measurement noise, use the last three confirmed missing-object positions to estimate the next expected position. The estimate is provisional and should be treated as a search coordinate, not a confirmed detection.
@@ -220,7 +239,8 @@ The sequence of missing objects may indicate a directional progression. To reduc
 <div class="record"><div class="record-header">OBSERVATION 07 — 02/04/2001</div>
 Three additional stellar objects have become undetectable within the monitored region. Their last confirmed detections were recorded within Field 04.<br><br>No recognizable pattern has been identified. No detectable radiation or debris has been recorded.<p class="small">RESPONSIBLE UNIT: STELLAR OBSERVATION / STATUS: ARCHIVED</p></div>
 <div class="record"><div class="record-header">OBSERVATION 19 — 08/04/2001</div>
-A comparison of historical star charts suggests that the missing objects may share a directional relationship.<br><br>Their previous positions form an approximate trajectory across the monitored region. The positional sequence is inconsistent with ordinary stellar movement over the observation interval.<br><br>Something appears to be moving through the area.<br><br><span class="small">IMAGE REVIEW ADDENDUM:</span> A dark, narrow obstruction is present at the far eastern edge of one plate. It is absent from the corresponding calibration exposure. No classification assigned.<p class="small">RESPONSIBLE UNIT: DATA ANALYSIS / STATUS: ARCHIVED</p></div>
+A comparison of historical star charts suggests that the missing objects may share a directional relationship.<br><br>Their previous positions form an approximate trajectory across the monitored region. The positional sequence is inconsistent with ordinary stellar movement over the observation interval.<br><br>Something appears to be moving through the area.<br><br><span class="small">IMAGE REVIEW ADDENDUM:</span> A dark, narrow obstruction is present at the far eastern edge of one plate. It is absent from the corresponding calibration exposure. No classification assigned.
+<p class="small">RESPONSIBLE UNIT: DATA ANALYSIS / STATUS: ARCHIVED</p></div>
 <div class="record"><div class="record-header">OBSERVATION 32 — 12/04/2001</div>
 Direct observation was conducted using the secondary telescope array. The disappearance was witnessed by three members of the research team.<div class="warning-box">The light did not fade.<br><br>It was there, and then it wasn't.<br><br>There was no explosion. No visible collapse. No detectable event.<br><br>Something had taken it.</div>
 <p>Two short-lived points were also recorded during the event. One was classified as red-violet; the other as yellow-white. Their separation remained constant for 0.4 seconds before both were lost.</p>
@@ -289,15 +309,12 @@ The last three missing-object positions show a consistent progression across Fie
 </div>
 <div id="deviceTerminal" class="hidden">
  <div class="terminal-head">DEVICE_04 // MAINTENANCE INTERFACE<br>LOCAL SESSION ONLY — UNREGISTERED HARDWARE</div>
- <div>DEVICE STATUS: ACTIVE<br>IMAGE REFERENCE: NULL<br>LAST SIGNAL: 00:00:01.04<br><br>Enter the four-digit signal reference to continue.</div>
+ <div>Enter the four-digit signal reference to continue.</div>
  <div class="form-row"><input id="deviceCode" type="text" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Device access code"><button onclick="accessDevice()">AUTHENTICATE</button></div>
  <div id="terminalFeedback" aria-live="polite">AWAITING INPUT...</div>
  <div id="fingerReveal" aria-live="polite">
-  <svg viewBox="0 0 64 76" role="img" aria-label="A hand with its middle finger raised">
-   <path d="M17 70 C12 69 9 65 9 59 L8 43 C8 39 11 36 14 37 C17 37 19 39 19 43 L19 49 L19 8 C19 3 22 1 25 1 C29 1 31 4 31 8 L31 43 L32 17 C32 12 35 10 38 11 C42 11 44 14 44 18 L43 44 L45 27 C46 23 49 22 52 23 C56 24 57 27 56 31 L53 55 C52 65 45 71 35 72 Z" fill="#435365" stroke="#263e55" stroke-width="1.5" stroke-linejoin="round"/>
-   <path d="M19 50 L19 57 M31 45 L31 56 M43 45 L42 55" stroke="#9eabb8" stroke-width="1.2" opacity=".8"/>
-  </svg>
-  <div class="mono"><b>DEVICE_04 RESPONSE: AUTHENTICATED</b><br>IMAGE SUBJECT: ONE (1) FINGER<br>GESTURE: UNAMBIGUOUS<br>RECIPIENT: YOU<br><span style="color:#9a3939">SESSION WAS ALREADY OPEN.</span></div>
+  <svg viewBox="0 0 30 90" role="img" aria-label="A severed finger"><path d="M14 3C19 2 23 6 23 12L24 30C25 34 23 36 24 42L25 62C25 68 23 72 24 78L21 85L17 80L14 87L10 80L6 84L6 70C7 64 5 60 6 54L6 38C7 33 5 30 6 24L7 12C7 6 10 3 14 3Z" fill="#435365" stroke="#263e55" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 9C12 5 17 5 19 9L18 17C15 19 13 19 11 17Z M6 30q9 3 18 0M7 34q8 2 16 0M6 52q9 3 18 0M7 56q8 2 16 0M12 39l2 6-2 5M18 61l-2 6 2 5M11 66l1 5M5 71q10 4 20 0M5 75q10 4 20 0" fill="none" stroke="#9eabb8" stroke-width=".9" stroke-linecap="round" opacity=".85"/></svg>
+  <div class="mono"><b>DEVICE_04 RESPONSE: AUTHENTICATED</b><br>IMAGE SUBJECT: ONE (1) FINGER<br>GESTURE: UNAMBIGUOUS<br><br><b>AREN'T YOU FORGETTING SOMETHING IMPORTANT?</b><br><span style="color:#9a3939">A PERSONNEL RECORD HAS CHANGED.</span></div>
  </div>
 </div>
 </div>
@@ -317,6 +334,7 @@ The last three missing-object positions show a consistent progression across Fie
 <div class="panel"><div class="panel-title">REGIONAL MONITORING</div><div class="panel-body">
 <div class="person"><div class="person-id">DSON-404</div><div><strong>Thomas Reeve</strong><br>Regional Monitoring Officer<br><span class="small">Last assigned to the Field 04 monitoring schedule. Current availability: UNAVAILABLE. No further assignment information is listed in this directory extract.</span></div></div>
 </div></div>
+<div id="redactedPersonnel" class="panel hidden" style="margin-top:14px"><div class="panel-title">UNFILED PERSONNEL ENTRY — RESTORED WITHOUT AUTHORIZATION</div><div class="panel-body"><div class="person"><div class="person-id">DSON-000</div><div class="portrait">IMAGE<br>UNAVAILABLE</div><div><strong>[REDACTED]</strong><br>Department: REGIONAL MONITORING<br>Employment date: NOT RECORDED<br><span class="small">Status: ACTIVE — despite the absence of an appointment, payroll record, or verified identity.</span></div></div><div class="record" style="margin-top:10px"><div class="record-header">MARGIN NOTE — HANDWRITING NOT MATCHED</div>The charts are not showing where the stars went.<br><br>They are showing the order in which the field forgot them.<br><br><b>Start with the highest identifier. Connect each mark to the next.</b><br><br><span class="small">The note was added after the directory was sealed. No editor is listed.</span></div><div class="warning-box">DIRECTORY AUDIT: THIS ENTRY WAS OPENED FROM YOUR SESSION.<br><br>SESSION LOG: YOU DID NOT OPEN IT.</div></div></div>
 <div class="notice"><b>ADMINISTRATIVE NOTE:</b> Personnel records are maintained by Research Administration. This extract does not contain private contact information.</div>
 </section>
 </main>
@@ -324,6 +342,7 @@ The last three missing-object positions show a consistent progression across Fie
 <footer class="footer">DEEP SKY OBSERVATION NETWORK — INTERNAL RESEARCH DATABASE<br>© 2001 DSON Research Division. All rights reserved.<br>Unauthorized distribution of internal research material is prohibited.<br>System version 2.14.6 | Best viewed at 1024 × 768</footer>
 </div>
 
+<script src="relic.js"></script>
 <script>
 const targets = [
  {id:"F04-041",x:12,y:12,label:"041"},
@@ -344,23 +363,45 @@ let chartMode="historical";
 let unlocked=false;
 let recordingPlayed=false;
 
-function accessDevice(){
- const code=document.getElementById("deviceCode").value.trim();
- const feedback=document.getElementById("terminalFeedback");
- if(code==="0104"){
-  feedback.textContent="ACCESS ACCEPTED. DEVICE_04 HAS BEEN WAITING.";
-  document.getElementById("fingerReveal").classList.add("revealed");
-  document.getElementById("deviceCode").disabled=true;
-  document.querySelector("#deviceTerminal button").disabled=true;
- }else{
-  feedback.textContent="ACCESS DENIED. SIGNAL REFERENCE NOT RECOGNIZED.";
- }
+let firstFingerFound=false,secondFingerFound=false,residualProgress=0,residualTrace=[];
+const residualOrder=["F04-117","F04-103","F04-091","F04-088","F04-072","F04-063","F04-057","F04-041"];
+// Which of the twenty fingers each reveal grants (F01 to F20).
+const FINGER_IDS={first:"F04",second:"F16"};
+function collectFinger(id,boxId){
+ let state="invalid";
+ try{state=window.Relic?Relic.collect(id):"invalid";}catch(e){}
+ if(state==="invalid")return;
+ const box=document.querySelector("#"+boxId+" .mono");
+ if(!box)return;
+ const tag=document.createElement("div");
+ tag.className="relic-tag";
+ tag.textContent=id+" // "+(state==="new"?"RECOVERED":"ALREADY HELD")+" ("+Relic.count()+" / 20)";
+ box.appendChild(tag);
 }
+function accessDevice(){
+ const code=document.getElementById("deviceCode").value.trim(),feedback=document.getElementById("terminalFeedback");
+ if(code==="0104"){
+  feedback.textContent="ACCESS ACCEPTED. DEVICE_04 HAS BEEN WAITING.";firstFingerFound=true;
+  document.getElementById("fingerReveal").classList.add("revealed");collectFinger(FINGER_IDS.first,"fingerReveal");document.getElementById("redactedPersonnel").classList.remove("hidden");
+  document.getElementById("residualPuzzle").classList.remove("hidden");document.getElementById("intrusionNotice").classList.add("visible");updateIntrusion("personnel");
+  document.getElementById("deviceCode").disabled=true;document.querySelector("#deviceTerminal button").disabled=true;
+ }else feedback.textContent="ACCESS DENIED. SIGNAL REFERENCE NOT RECOGNIZED.";
+}
+function selectResidual(point){
+ if(!firstFingerFound||secondFingerFound)return;
+ const id=point.dataset.id,feedback=document.getElementById("residualFeedback");
+ if(id!==residualOrder[residualProgress]){residualProgress=0;residualTrace=[];document.getElementById("residualTrace").setAttribute("points","");document.querySelectorAll(".residual-star").forEach(p=>p.classList.remove("selected"));feedback.textContent="TRACE REJECTED. RESET. BEGIN WITH THE HIGHEST IDENTIFIER.";return;}
+ point.classList.add("selected");residualTrace.push(point.dataset.x+","+point.dataset.y);residualProgress++;document.getElementById("residualTrace").setAttribute("points",residualTrace.join(" "));feedback.textContent="TRACE "+residualProgress+"/8 ACCEPTED // "+id;
+ if(residualProgress===8){residualTrace.push(residualTrace[0]);document.getElementById("residualTrace").setAttribute("points",residualTrace.join(" "));secondFingerFound=true;document.getElementById("secondFingerReward").classList.add("revealed");collectFinger(FINGER_IDS.second,"secondFingerReward");feedback.textContent="COMPOSITE TRACE COMPLETE. IMAGE RECOVERED.";updateIntrusion("catalogue");}
+}
+function updateIntrusion(page){if(!firstFingerFound)return;const msg={home:"YOU HAVE OPENED THE WRONG FILE.",archive:"THIS ACCESS WAS NOT GRANTED TO YOU.",catalogue:secondFingerFound?"THANK YOU FOR PUTTING THEM BACK.":"THE POSITIONS ARE NOT STARS.",observations:"THAT IS NOT WHAT I WROTE.",personnel:"YOU CANNOT ERASE A PERSON TWICE."};document.getElementById("intrusionText").textContent=msg[page]||"A SECOND SESSION IS STILL OPEN.";}
+
 function showPage(page){
  document.querySelectorAll(".page-section").forEach(s=>s.classList.add("hidden"));
  const target=document.getElementById(page);
  if(target) target.classList.remove("hidden");
  document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("active",a.dataset.page===page));
+ if(firstFingerFound) updateIntrusion(page);
  window.scrollTo(0,0);
 }
 function showStarRecord(){document.getElementById("starRecord").classList.remove("hidden");}
